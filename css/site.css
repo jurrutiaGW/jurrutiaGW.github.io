@@ -1,0 +1,338 @@
+/* Personal site, set in the Juantxo system: ink and one accent of Atlantic blue, here on white.
+   Colours and scales come from tokens.css; the slide type styles are rescaled here for reading on a screen.
+   The three research plates are the loud part of the page; everything else is kept quiet around them. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  a { transition: none !important; }
+}
+section[id] { scroll-margin-top: var(--space-3); }
+
+:root {
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --margen: 17rem;                               /* left column that holds the titles of the quiet sections */
+  --aire: clamp(3rem, 6vw, 4.5rem);              /* space that closes each quiet section */
+  --saludo: clamp(2.875rem, 6.6vw, 5.25rem);         /* size of the greeting */
+}
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--font-texto);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--acento); color: var(--sobre-acento); }
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), 74rem);
+  margin-inline: auto;
+}
+
+/* Links: ink text, a fine underline that turns blue under the pointer. */
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--grafito);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color var(--dur-rapida) var(--curva-entrada);
+}
+a:hover { text-decoration-color: var(--acento); text-decoration-thickness: 2px; }
+a:focus-visible {
+  outline: 2px solid var(--acento-tinta);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Shared type */
+h1, h2, h3, p { margin: 0; }
+p { text-wrap: pretty; }
+strong { font-weight: 600; }
+sup { font-size: 0.7em; line-height: 0; }
+.together { white-space: nowrap; }
+.sun { width: 0.5em; height: 0.5em; margin-left: 0.06em; vertical-align: -0.16em; fill: none; stroke: currentColor; stroke-width: 1.8; }   /* solar mass; the typeface has no such sign */
+.sun .dot { fill: currentColor; stroke: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+h1 {
+  font-size: var(--saludo);
+  line-height: 0.98;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+h1 em { color: var(--acento-tinta); font-style: normal; }
+
+/* Two sizes of section title: large for the research and the contact, small for the lists in between. */
+h2 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.05;
+  font-weight: 300;
+  letter-spacing: -0.015em;
+}
+.section h2 { font-size: 2.125rem; line-height: 1.15; letter-spacing: -0.01em; }
+
+.rule { width: var(--filete-acento); height: 3px; background: var(--acento); }
+
+.note { font-size: 1.0625rem; line-height: 1.45; color: var(--grafito); }
+
+/* Menu */
+.masthead { padding-top: var(--space-4); }
+.masthead nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-1) 2rem; }
+.masthead nav a {
+  font: 400 1.1875rem/1.2 var(--font-display);
+  color: var(--tinta-media);
+  text-decoration-color: transparent;
+}
+.masthead nav a:hover { color: var(--tinta); text-decoration-color: var(--acento); }
+
+/* Greeting, post and text on the left; the portrait on the right. */
+.hero {
+  display: grid;
+  grid-template: "name portrait" auto "post portrait" auto "text portrait" 1fr / minmax(0, 38rem) minmax(0, 25rem);
+  justify-content: space-between;
+  column-gap: clamp(2rem, 5vw, 5rem);
+  padding-block: var(--space-5) var(--space-6);
+}
+.hero h1 { grid-area: name; }
+.hero h1 .together { display: inline-block; white-space: normal; }   /* the name breaks only when it does not fit */
+.post {
+  grid-area: post;
+  margin-block: 1.25rem 2rem;
+  font: 400 1.5rem/1.35 var(--font-display);
+  letter-spacing: -0.005em;
+  color: var(--tinta-media);
+  text-wrap: balance;
+}
+.intro { grid-area: text; }
+.intro p + p { margin-top: var(--space-2); }
+.portrait {
+  grid-area: portrait;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  margin-top: calc(0.02 * var(--saludo));        /* level with the capitals of the greeting */
+  border-radius: var(--radius-md);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  margin-top: 2rem;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font: 400 1.1875rem/1.2 var(--font-display);
+  text-decoration: none;
+}
+.links span {
+  text-decoration: underline;
+  text-decoration-color: var(--grafito);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.links a:hover span { text-decoration-color: var(--acento); text-decoration-thickness: 2px; }
+.links svg { width: 1.25rem; height: 1.25rem; flex: none; fill: currentColor; }
+
+/* Research: three plates in the proportions of the portrait, with their text set below like a caption. */
+.research { padding-bottom: var(--space-6); }
+.plates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4) clamp(1rem, 2.2vw, 2rem);
+  margin-top: var(--space-4);
+}
+.plate svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  background: var(--papel-alto);
+  border: 1px solid var(--linea);
+  border-radius: var(--radius-md);
+}
+.plate path {
+  fill: none;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.plate .ln { stroke: var(--grafito); stroke-width: 0.8px; }
+.plate .au { stroke: var(--acento); stroke-width: 2.5px; }
+.plate h3 {
+  font-size: 1.75rem;
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  margin-top: var(--space-3);
+}
+.plate p {
+  max-width: 30rem;
+  font-size: 1.1875rem;
+  line-height: 1.45;
+  color: var(--tinta-media);
+  margin-top: 0.75rem;
+}
+
+/* Quiet sections: a hairline across the sheet, the title in the left column and the content beside it. */
+.section {
+  display: grid;
+  grid-template-columns: var(--margen) minmax(0, 1fr);
+  padding-block: 2rem var(--aire);
+  border-top: 1px solid var(--linea);
+}
+.section > :not(h2) { grid-column: 2; }
+.section > p:not(.after) { padding-top: 0.375rem; }
+
+/* Lists: the title on the left and where it appeared on the right. */
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem var(--space-3);
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--linea);
+}
+.row:first-child { padding-top: 0.375rem; }
+.row .title {
+  font: 400 1.375rem/1.25 var(--font-display);
+  display: inline-block;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+.row a.title { text-decoration-color: transparent; }
+.row a.title:hover { text-decoration-color: var(--acento); }
+.row .note { flex: none; font-variant-numeric: lining-nums; }
+.also { margin-top: 0.25rem; font-size: 1.1875rem; line-height: 1.4; color: var(--tinta-media); text-wrap: balance; }      /* the other version of the same paper */
+.also a:not(:hover) { text-decoration-color: var(--linea); }
+.rows:last-child .row:last-child { border-bottom: 0; padding-bottom: 0; }
+
+/* The CV is reference matter: text size, no hairlines between its lines. */
+.rows-small .row { padding-block: 0.375rem; border-bottom: 0; }
+.rows-small .title { font: 400 1.1875rem/1.4 var(--font-texto); letter-spacing: 0; }
+.rows-small a.title:not(:hover) { text-decoration-color: var(--linea); }
+
+.after { margin-top: var(--space-3); }
+
+/* Explainers: one cover for each; it opens in its own tab. */
+.covers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) clamp(1rem, 2.2vw, 2rem);
+  margin-top: 0.375rem;
+}
+.covers a { display: block; text-decoration-color: transparent; }
+.covers a:hover { text-decoration-color: var(--acento); }
+.covers img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--linea);
+  border-radius: var(--radius-md);
+  transition: border-color var(--dur-rapida) var(--curva-entrada);
+}
+.covers a:hover img { border-color: var(--acento); }
+.covers h3 { font-size: 1.5rem; line-height: 1.2; font-weight: 400; letter-spacing: -0.01em; margin-top: var(--space-2); }
+
+/* Contact closes the sheet. */
+.contact {
+  padding-block: var(--space-5) var(--space-6);
+  border-top: 1px solid var(--linea);
+}
+.contact p { margin-top: var(--space-3); }
+.contact .mail {
+  font: 300 clamp(1.5rem, 4.2vw, 2.5rem)/1.2 var(--font-display);
+  letter-spacing: -0.01em;
+  text-decoration-color: var(--acento);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+/* The 404 page: a title and one line. */
+.page-head { padding-block: var(--space-5); }
+.page-head .rule { margin: var(--space-3) 0; }
+.page-head p { max-width: 34rem; }
+
+/* Medium screens: a narrower title column, and each row puts its note under the title. */
+@media (max-width: 68rem) {
+  :root { --margen: 12rem; }
+  .row { flex-direction: column; }
+  .rows-small .row { flex-direction: row; }
+
+  /* the portrait floats at the top right and the text closes under it */
+  .hero { display: flow-root; }
+  .portrait { float: right; width: 35%; margin: calc(0.02 * var(--saludo)) 0 var(--space-3) var(--space-4); }
+
+  .plate h3 { font-size: 1.5rem; }
+  .plate p { font-size: 1.125rem; }
+}
+
+/* Tablets: the title of a quiet section goes above its content. */
+@media (max-width: 54rem) {
+  .hero { padding-block: var(--space-4) var(--space-5); }
+  .plate .ln { stroke-width: 0.6px; }
+  .section { display: block; padding-top: var(--space-3); }
+  .section h2 { margin-bottom: var(--space-2); }
+}
+
+/* Large phones: plates beside their captions. */
+@media (max-width: 44rem) {
+  .post { margin-block: 1rem 1.5rem; font-size: 1.25rem; }
+  .portrait { margin-left: var(--space-3); }
+  .research { padding-bottom: var(--space-5); }
+  .plates { grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: var(--space-3); }
+  .plate { display: grid; grid-template-columns: 45% 1fr; grid-template-rows: auto 1fr; column-gap: var(--space-3); }
+  .plate svg { grid-row: 1 / span 2; }
+  .plate h3 { margin-top: 0; }
+}
+
+/* Phones: one column throughout, the plates low and wide and the menu in two even rows. */
+@media (max-width: 34rem) {
+  .masthead { padding-top: var(--space-3); }
+  .masthead nav { display: grid; justify-content: start; grid-template-columns: repeat(3, max-content); gap: 0.75rem clamp(1.25rem, 9vw, 2.25rem); }
+  .plates { gap: var(--space-4); }
+  .plate .ln { stroke-width: 0.75px; }
+  .plate { display: block; }
+  .plate svg { aspect-ratio: 3 / 2; }
+  .plate h3 { font-size: 1.75rem; margin-top: 1.25rem; }
+  .plate p { font-size: 1.1875rem; margin-top: var(--space-1); }
+  .covers { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .rows-small .row { padding-block: 0.5rem; }
+  .contact { padding-block: var(--space-4) var(--space-5); }
+}
+
+/* Small phones: the greeting across the sheet, and the portrait beside the post. */
+@media (max-width: 29rem) {
+  .hero {
+    display: grid;
+    grid-template: "name name" auto "post portrait" auto "text text" auto / minmax(0, 1fr) minmax(0, 38%);
+    gap: var(--space-3);
+  }
+  .post { margin: 0; text-wrap: wrap; }
+  .portrait { float: none; width: 100%; max-width: 8.5rem; justify-self: end; margin: 0.25rem 0 0; }
+}
+
+/* Very large text on a phone: the portrait goes under the post. */
+@media (max-width: 13rem) {
+  .hero { grid-template: "name" auto "post" auto "portrait" auto "text" auto / minmax(0, 1fr); }
+  .portrait { justify-self: start; }
+}
+
+@media print {
+  .masthead { display: none; }
+  .plate, .row { break-inside: avoid; }
+}

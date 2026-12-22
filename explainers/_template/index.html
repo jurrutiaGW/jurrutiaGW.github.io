@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Template | Juan Urrutia</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap">
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/animation.css">
+</head>
+<body>
+
+<header>
+  <h1>Template</h1>
+  <nav aria-label="Links">
+    <a href="https://arxiv.org/">Paper</a>
+    <a href="../../">Home</a>
+  </nav>
+</header>
+
+<main class="stage">
+  <canvas aria-hidden="true"></canvas>
+</main>
+
+<footer>
+  <div class="steps" aria-live="polite">
+    <p>Step one: the text of the step goes here.</p>
+    <p>Step two: the drawing moves from the previous state to this one.</p>
+    <p>Step three: and it stays there until the next.</p>
+  </div>
+  <nav class="controls" aria-label="Steps" hidden>
+    <button type="button" data-go="-1">Back</button>
+    <span class="count"></span>
+    <button type="button" data-go="1">Next</button>
+  </nav>
+</footer>
+
+<script type="module">
+import { play } from '../../js/player.js';
+import { scene } from './scene.js';
+play(scene);
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+/* Pages of the explainers: the drawing fills the window; the text of each step and the controls sit below it. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(15rem, 1fr) auto;          /* on very low screens the page scrolls */
+  background: var(--papel);
+  color: var(--tinta);
+  font: 400 1.25rem/1.5 var(--font-texto);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+header, footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) clamp(1.25rem, 5vw, 4rem);
+}
+header nav, .papers { display: flex; align-items: baseline; gap: 0 var(--space-3); white-space: nowrap; }
+h1, p { margin: 0; }
+h1 { font: 300 clamp(1.75rem, 4vw, 2.5rem)/1.1 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+a, button {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--grafito);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover, button:hover, button[aria-pressed="true"] { text-decoration-color: var(--acento); text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--acento-tinta); outline-offset: 3px; border-radius: 2px; }
+
+.stage { position: relative; }
+.stage canvas, .stage img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage img { object-fit: contain; }
+
+.steps { max-width: 44rem; min-height: 4.5em; text-wrap: pretty; }
+/* The steps lie on top of each other, so the footer keeps the height of the longest one and the drawing never jumps. */
+.steps:has(> [hidden]) { display: grid; }
+.steps:has(> [hidden]) > p { grid-area: 1 / 1; }
+.steps:has(> [hidden]) > p[hidden] { display: block !important; visibility: hidden; }
+.listen { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3); margin-top: 0.25rem; }
+small { font-size: 1.0625rem; color: var(--grafito); }
+.controls { position: relative; display: flex; align-items: baseline; gap: var(--space-3); flex: none; }
+button { font: inherit; background: none; border: 0; padding: 0.25rem 0; cursor: pointer; }
+button[aria-disabled="true"] { color: var(--grafito); text-decoration-line: none; cursor: default; }
+.count { color: var(--grafito); font-variant-numeric: lining-nums tabular-nums; }
+.where, .together { white-space: nowrap; }
+.part { position: absolute; top: 100%; right: 0; }
+
+@media (max-width: 78rem) { .papers { flex-direction: column; } }   /* two papers, one above the other, leave the title in one line */
+@media (max-width: 44rem) {
+  body { font-size: 1.125rem; }
+  header { flex-wrap: wrap; }
+  header nav { width: 100%; justify-content: space-between; }
+  footer { flex-direction: column; }
+  .controls { width: 100%; justify-content: space-between; }
+  .part { position: static; margin-right: 0.35em; }
+}
+@media (max-width: 23rem) { body { font-size: 1.0625rem; } .part { display: none; } }   /* the narrowest phones */

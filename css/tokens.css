@@ -1,0 +1,55 @@
+/* Juantxo — generated from tokens.json; on this site the paper is white and its greys are neutral */
+:root, [data-theme="papel"] {
+  --papel: #ffffff;
+  --papel-alto: #ffffff;
+  --papel-hondo: #f4f3f0;
+  --tinta: #1e2638;
+  --tinta-media: #4b5265;
+  --grafito: #65656a;
+  --linea: #dedddb;
+  --acento: #0e5a8f;
+  --acento-tinta: #0e5a8f;
+  --sobre-acento: #ffffff;
+  --oxido: #9a3b24;
+  --azul-tinta: #2b4c8c;
+}
+[data-theme="noche"] {
+  --papel: #10151f;
+  --papel-alto: #182030;
+  --papel-hondo: #0a0e16;
+  --tinta: #ede6d8;
+  --tinta-media: #b8b1a3;
+  --grafito: #8e887c;
+  --linea: #2b3446;
+  --acento: #7fb2d9;
+  --acento-tinta: #7fb2d9;
+  --sobre-acento: #10151f;
+  --oxido: #da8164;
+  --azul-tinta: #93aedf;
+}
+/* A page can take the red as its accent: <html data-acento="rojo">, as the Little Red Dots do. */
+[data-acento="rojo"] { --acento: var(--oxido); --acento-tinta: var(--oxido); }
+:root {
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 64px;
+  --space-6: 96px;
+  --space-7: 128px;
+  --radius-sm: 6px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --filete-acento: 72px;
+  --trazo-fino: 1px;
+  --trazo-dato: 3px;
+  --trazo-anotacion: 2px;
+  --dur-rapida: 300ms;
+  --dur-media: 900ms;
+  --dur-lenta: 1600ms;
+  --curva-transformacion: cubic-bezier(0.65, 0, 0.35, 1);
+  --curva-entrada: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-texto: var(--font-display);             /* one typeface for the whole site */
+}

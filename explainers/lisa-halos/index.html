@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>How I think we can detect dark matter with LISA | Juan Urrutia</title>
+<meta name="description" content="A note sounds different in every room. The LISA mission could hear the dark matter of the Universe in the same way: explained in ten steps, with drawings and sound.">
+<meta name="robots" content="max-image-preview:large">
+<meta name="author" content="Juan Urrutia">
+<link rel="canonical" href="https://jurrutiagw.github.io/explainers/lisa-halos/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jurrutiagw.github.io/explainers/lisa-halos/">
+<meta property="og:site_name" content="Juan Urrutia">
+<meta property="og:title" content="How I think we can detect dark matter with LISA">
+<meta property="og:description" content="A note sounds different in every room. The LISA mission could hear the dark matter of the Universe in the same way: explained in ten steps, with drawings and sound.">
+<meta property="og:image" content="https://jurrutiagw.github.io/assets/covers/lisa-halos.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lines of a gravitational wave crumpled by dark matter halos">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "How I think we can detect dark matter with LISA",
+  "description": "A note sounds different in every room. The LISA mission could hear the dark matter of the Universe in the same way: explained in ten steps, with drawings and sound.",
+  "url": "https://jurrutiagw.github.io/explainers/lisa-halos/",
+  "image": "https://jurrutiagw.github.io/assets/covers/lisa-halos.png",
+  "inLanguage": "en",
+  "learningResourceType": "Explanation",
+  "isAccessibleForFree": true,
+  "author": {
+    "@type": "Person",
+    "@id": "https://jurrutiagw.github.io/#juan",
+    "name": "Juan Urrutia",
+    "url": "https://jurrutiagw.github.io/"
+  },
+  "about": [
+    "Dark matter",
+    "Gravitational waves",
+    "LISA",
+    "Dark matter halos"
+  ],
+  "isBasedOn": [
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Signatures of 10–10^4 solar-mass dark matter halos in LISA via stochastic diffraction",
+      "url": "https://arxiv.org/abs/2607.11887"
+    }
+  ]
+}
+</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap">
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/animation.css">
+</head>
+<body>
+
+<header>
+  <h1>How I think we can detect dark matter with LISA</h1>
+  <nav aria-label="Links">
+    <a href="https://arxiv.org/abs/2607.11887">Paper</a>
+    <a href="../../">Home</a>
+  </nav>
+</header>
+
+<main class="stage">
+  <canvas aria-hidden="true"></canvas>
+</main>
+
+<footer>
+  <div class="steps" aria-live="polite">
+    <p>The same instrument sounds different in a small room and in a cathedral. That difference tells you about the room.</p>
+    <p>A note is many tones at once, and their balance is its timbre. A room makes some tones louder and others softer.
+      <span class="listen"><button type="button" data-listen="hall">Listen</button> <small>as it was played, then in a cathedral</small></span></p>
+    <p>My instrument is a pair of black holes. As they fall towards each other they shake space and send out gravitational waves: a note that runs from low tones to high ones.
+      <span class="listen"><button type="button" data-listen="pair">Listen</button> <small>raised twenty octaves so we can hear it</small></span></p>
+    <p>The room is the Universe between the pair and us. Its dark matter gathers in clumps called halos. Only those in a thin zone along the way, the Fresnel zone, change what we hear.</p>
+    <p>Small halos are always there. They give no light, so nobody has ever seen one. One barely dents the wave, but the thousands in the zone crumple it, though far less than I have drawn. Low tones have a wider zone and cross more halos.</p>
+    <p>So the halos make some tones louder and others softer, by about one part in a thousand. We call this the dark timbre.
+      <span class="listen"><button type="button" data-listen="large">Listen</button> <small>as it left, then as it arrives, with the change made 2000 times larger</small></span></p>
+    <p>Einstein’s theory tells us how the note left. If all its tones came equally louder, the pair could simply be nearer. Only the uneven part gives the halos away.
+      <span class="listen"><button type="button" data-listen="nearer">Only louder</button> <button type="button" data-listen="uneven">Only uneven</button></span></p>
+    <p>LISA, three spacecraft due to launch in the mid 2030s, will hear pairs like this one. Each note crosses different halos and is uneven in its own way.</p>
+    <p>LISA’s noise makes notes uneven too, so I add up many pairs. With noise alone, the sum goes up or down by luck. With halos, in blue, it keeps climbing. At best, 50 loud pairs would give a hint and 500 an answer.</p>
+    <p>Some kinds of dark matter would make fewer small halos, others many more, each with its own timbre. By listening we could learn which kind fills the room.</p>
+  </div>
+  <nav class="controls" aria-label="Steps" hidden>
+    <button type="button" data-go="-1">Back</button>
+    <span class="count"></span>
+    <button type="button" data-go="1">Next</button>
+  </nav>
+</footer>
+
+<script type="module">
+import { play } from '../../js/player.js';
+import { scene } from './scene.js';
+import { listen, sound } from './note.js';
+const { redraw, replay } = play(scene);
+const buttons = [...document.querySelectorAll('[data-listen]')];
+for (const b of buttons) b.addEventListener('click', () => {
+  listen(b.dataset.listen);
+  if (sound.now === 'pair') replay();
+});
+sound.changed = () => {
+  for (const b of buttons) b.setAttribute('aria-pressed', b.dataset.listen === sound.now);
+  redraw();
+};
+</script>
+</body>
+</html>
